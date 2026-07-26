@@ -53,10 +53,10 @@ export default function Reports() {
       {/* Summary KPIs */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
         {[
-          { label: 'Total Incidents', value: total.toLocaleString(), color: '#ef4444' },
-          { label: 'Total Solved', value: totalSolved.toLocaleString(), color: '#0d9488' },
-          { label: 'Solve Rate', value: `${((totalSolved/total)*100).toFixed(1)}%`, color: '#8b5cf6' },
-          { label: 'Districts Covered', value: districtData.length, color: '#0891b2' },
+          { label: 'Total Incidents', value: total.toLocaleString(), color: '#BF820F' },
+          { label: 'Total Solved', value: totalSolved.toLocaleString(), color: '#118C8C' },
+          { label: 'Solve Rate', value: `${((totalSolved/total)*100).toFixed(1)}%`, color: '#BAD9CE' },
+          { label: 'Districts Covered', value: districtData.length, color: '#0E6973' },
         ].map(({ label, value, color }) => (
           <div key={label} className="glass-card p-4">
             <p className="text-xs text-slate-400 mb-1">{label}</p>
@@ -107,7 +107,7 @@ export default function Reports() {
                             className="h-full rounded-full"
                             style={{
                               width: `${solveRate}%`,
-                              background: parseFloat(solveRate) > 60 ? '#0d9488' : parseFloat(solveRate) > 45 ? '#eab308' : '#ef4444'
+                              background: parseFloat(solveRate) > 60 ? '#118C8C' : parseFloat(solveRate) > 45 ? '#BAD9CE' : '#BF820F'
                             }}
                           />
                         </div>
@@ -117,7 +117,7 @@ export default function Reports() {
                     <td>
                       <span
                         className="font-bold text-sm"
-                        style={{ color: d.riskScore >= 85 ? '#dc2626' : d.riskScore >= 70 ? '#f97316' : d.riskScore >= 55 ? '#eab308' : '#0d9488' }}
+                        style={{ color: d.riskScore >= 85 ? '#BF820F' : d.riskScore >= 70 ? '#F2BB16' : d.riskScore >= 55 ? '#BAD9CE' : '#118C8C' }}
                       >
                         {d.riskScore}
                       </span>
@@ -149,8 +149,8 @@ export default function Reports() {
               <Tooltip
                 contentStyle={{ background: 'rgba(10,18,48,0.95)', border: '1px solid rgba(255,255,255,0.1)', borderRadius: 8, fontSize: 11 }}
               />
-              <Bar dataKey="solved" name="Solved" fill="#0d9488" stackId="a" radius={[0,0,0,0]} />
-              <Bar dataKey="incidents" name="Total" fill="#ef444440" stackId="b" radius={[4,4,0,0]} />
+              <Bar dataKey="solved" name="Solved" fill="#118C8C" stackId="a" radius={[0,0,0,0]} />
+              <Bar dataKey="incidents" name="Total" fill="#BF820F40" stackId="b" radius={[4,4,0,0]} />
             </BarChart>
           </ResponsiveContainer>
         </div>

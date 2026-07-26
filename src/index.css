@@ -16,16 +16,16 @@
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     background-image:
-      linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+      linear-gradient(rgba(186,217,206,0.02) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(186,217,206,0.02) 1px, transparent 1px);
     background-size: 40px 40px;
     background-attachment: fixed;
   }
 
   ::-webkit-scrollbar { width: 6px; height: 6px; }
-  ::-webkit-scrollbar-track { @apply bg-navy-900; }
-  ::-webkit-scrollbar-thumb { @apply bg-slate-600 rounded-full; }
-  ::-webkit-scrollbar-thumb:hover { @apply bg-slate-500; }
+  ::-webkit-scrollbar-track { background-color: #04161a; } /* navy-900 */
+  ::-webkit-scrollbar-thumb { background-color: #118C8C; border-radius: 9999px; } /* brand-500 */
+  ::-webkit-scrollbar-thumb:hover { background-color: #0E6973; } /* brand-900 */
 }
 
 /* ────────────────────────────────────────────
@@ -33,25 +33,25 @@
 ──────────────────────────────────────────── */
 @layer components {
   .glass-card {
-    background: rgba(14, 25, 63, 0.6);
+    background: rgba(4, 22, 26, 0.6); /* navy-900 with opacity */
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(186, 217, 206, 0.08); /* light mint border */
     border-radius: 12px;
-    box-shadow: 0 8px 32px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.06);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.04);
     transition: all 0.2s ease;
   }
 
   .glass-card:hover {
-    border-color: rgba(255,255,255,0.12);
+    border-color: rgba(186, 217, 206, 0.15);
     box-shadow: 0 12px 40px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.08);
   }
 
   .glass-panel {
-    background: rgba(10, 18, 48, 0.8);
+    background: rgba(2, 15, 18, 0.8); /* navy-950 with opacity */
     backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);
-    border: 1px solid rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(186, 217, 206, 0.06);
   }
 
   /* ── Sidebar Navigation ── */
@@ -63,11 +63,11 @@
   }
   .nav-item.active {
     @apply text-white;
-    background: linear-gradient(135deg, rgba(13,148,136,0.2), rgba(13,148,136,0.08));
-    border: 1px solid rgba(13,148,136,0.3);
-    box-shadow: 0 0 16px rgba(13,148,136,0.15);
+    background: linear-gradient(135deg, rgba(17,140,140,0.2), rgba(17,140,140,0.08));
+    border: 1px solid rgba(17,140,140,0.3);
+    box-shadow: 0 0 16px rgba(17,140,140,0.15);
   }
-  .nav-item.active svg { @apply text-accent-teal; }
+  .nav-item.active svg { color: #118C8C; } /* Primary Light */
 
   /* ── KPI Stat Cards ── */
   .stat-card {
@@ -87,27 +87,27 @@
   /* ── Severity Badges ── */
   .badge-critical {
     @apply text-xs font-semibold px-2 py-0.5 rounded-full;
-    background: rgba(220,38,38,0.2);
-    border: 1px solid rgba(220,38,38,0.4);
-    color: #fca5a5;
+    background: rgba(191,130,15,0.2); /* Dark Gold */
+    border: 1px solid rgba(191,130,15,0.4);
+    color: #F2BB16; /* Gold */
   }
   .badge-high {
     @apply text-xs font-semibold px-2 py-0.5 rounded-full;
-    background: rgba(234,88,12,0.2);
-    border: 1px solid rgba(234,88,12,0.4);
-    color: #fdba74;
+    background: rgba(242,187,22,0.2); /* Gold */
+    border: 1px solid rgba(242,187,22,0.4);
+    color: #F2BB16;
   }
   .badge-medium {
     @apply text-xs font-semibold px-2 py-0.5 rounded-full;
-    background: rgba(217,119,6,0.2);
-    border: 1px solid rgba(217,119,6,0.4);
-    color: #fde68a;
+    background: rgba(14,105,115,0.2); /* Primary Dark */
+    border: 1px solid rgba(14,105,115,0.4);
+    color: #BAD9CE; /* Light Mint */
   }
   .badge-low {
     @apply text-xs font-semibold px-2 py-0.5 rounded-full;
-    background: rgba(13,148,136,0.2);
-    border: 1px solid rgba(13,148,136,0.4);
-    color: #99f6e4;
+    background: rgba(17,140,140,0.2); /* Primary Light */
+    border: 1px solid rgba(17,140,140,0.4);
+    color: #BAD9CE;
   }
 
   /* ── Hotspot Pulse ── */
@@ -121,7 +121,7 @@
     top: 50%; left: 50%;
     transform: translate(-50%, -50%);
     border-radius: 50%;
-    background: rgba(220,38,38,0.5);
+    background: rgba(242,187,22,0.5); /* Gold pulse */
     animation: pulseRing 2s ease-out infinite;
   }
   .hotspot-pulse::after {
@@ -130,13 +130,19 @@
 
   /* ── Gradient Text ── */
   .gradient-text-teal {
-    background: linear-gradient(135deg, #14b8a6, #06b6d4);
+    background: linear-gradient(135deg, #BAD9CE, #118C8C);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .gradient-text-gold {
+    background: linear-gradient(135deg, #F2BB16, #BF820F);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
   }
   .gradient-text-red {
-    background: linear-gradient(135deg, #ef4444, #dc2626);
+    background: linear-gradient(135deg, #f43f5e, #e11d48);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
@@ -145,13 +151,13 @@
   /* ── Button ── */
   .btn-primary {
     @apply px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200;
-    background: linear-gradient(135deg, #0d9488, #0891b2);
-    border: 1px solid rgba(13,148,136,0.5);
+    background: linear-gradient(135deg, #118C8C, #0E6973);
+    border: 1px solid rgba(17,140,140,0.5);
     color: white;
   }
   .btn-primary:hover {
     transform: translateY(-1px);
-    box-shadow: 0 8px 20px rgba(13,148,136,0.4);
+    box-shadow: 0 8px 20px rgba(17,140,140,0.4);
   }
   .btn-ghost {
     @apply px-4 py-2 rounded-lg text-sm font-medium text-slate-300 transition-all duration-200 border border-white/10;
@@ -163,17 +169,17 @@
     @apply w-full text-sm;
   }
   .data-table thead tr {
-    border-bottom: 1px solid rgba(255,255,255,0.08);
+    border-bottom: 1px solid rgba(186,217,206,0.08);
   }
   .data-table thead th {
     @apply px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider text-slate-400;
   }
   .data-table tbody tr {
-    border-bottom: 1px solid rgba(255,255,255,0.04);
+    border-bottom: 1px solid rgba(186,217,206,0.04);
     @apply transition-colors duration-150;
   }
   .data-table tbody tr:hover {
-    background: rgba(255,255,255,0.03);
+    background: rgba(186,217,206,0.03);
   }
   .data-table tbody td {
     @apply px-4 py-3 text-slate-300;
@@ -184,8 +190,8 @@
     @apply bg-navy-800 border border-white/10 rounded-lg px-3 py-2 text-sm text-white placeholder-slate-500 outline-none transition-all;
   }
   .input-dark:focus {
-    border-color: rgba(13,148,136,0.5);
-    box-shadow: 0 0 0 3px rgba(13,148,136,0.1);
+    border-color: rgba(17,140,140,0.5);
+    box-shadow: 0 0 0 3px rgba(17,140,140,0.1);
   }
 
   /* ── Section Header ── */
@@ -207,7 +213,7 @@
 
   /* ── Trend Indicator ── */
   .trend-up { @apply text-red-400 text-xs font-medium; }
-  .trend-down { @apply text-emerald-400 text-xs font-medium; }
+  .trend-down { color: #118C8C; @apply text-xs font-medium; } /* Teal for good */
   .trend-stable { @apply text-slate-400 text-xs font-medium; }
 }
 
@@ -215,20 +221,20 @@
    LEAFLET MAP OVERRIDES
 ──────────────────────────────────────────── */
 .leaflet-container {
-  background: #070d24 !important;
+  background: #020f12 !important; /* navy-950 */
   font-family: 'Inter', sans-serif;
 }
-.leaflet-tile-pane { filter: brightness(0.6) saturate(0.5); }
+.leaflet-tile-pane { filter: brightness(0.6) saturate(0.5) hue-rotate(180deg) contrast(1.2); }
 .leaflet-control-zoom { display: none; }
 .leaflet-popup-content-wrapper {
-  background: rgba(10, 18, 48, 0.95) !important;
-  border: 1px solid rgba(255,255,255,0.1) !important;
+  background: rgba(4, 22, 26, 0.95) !important; /* navy-900 */
+  border: 1px solid rgba(186,217,206,0.1) !important;
   border-radius: 10px !important;
   color: white !important;
   backdrop-filter: blur(12px);
   box-shadow: 0 8px 32px rgba(0,0,0,0.6) !important;
 }
-.leaflet-popup-tip { background: rgba(10, 18, 48, 0.95) !important; }
+.leaflet-popup-tip { background: rgba(4, 22, 26, 0.95) !important; }
 .leaflet-popup-close-button { color: rgba(255,255,255,0.5) !important; }
 .leaflet-popup-close-button:hover { color: white !important; }
 
@@ -237,11 +243,11 @@
 ──────────────────────────────────────────── */
 .recharts-cartesian-grid-horizontal line,
 .recharts-cartesian-grid-vertical line {
-  stroke: rgba(255,255,255,0.05) !important;
+  stroke: rgba(186,217,206,0.05) !important;
 }
 .recharts-tooltip-wrapper .recharts-default-tooltip {
-  background: rgba(10, 18, 48, 0.95) !important;
-  border: 1px solid rgba(255,255,255,0.1) !important;
+  background: rgba(4, 22, 26, 0.95) !important;
+  border: 1px solid rgba(186,217,206,0.1) !important;
   border-radius: 8px !important;
 }
 .recharts-text { fill: #94a3b8 !important; }

@@ -2,14 +2,13 @@ import { TrendingUp, TrendingDown, Minus } from 'lucide-react';
 
 export default function StatCard({ title, value, unit, change, changeLabel, icon: Icon, color, glowColor, trend }) {
   const TrendIcon = trend === 'up' ? TrendingUp : trend === 'down' ? TrendingDown : Minus;
-  const trendClass = trend === 'up' ? 'text-red-400' : trend === 'down' ? 'text-emerald-400' : 'text-slate-400';
-  // For crime metrics, UP = bad (red), DOWN = good (green)
+  const trendClass = trend === 'up' ? 'text-gold-700' : trend === 'down' ? 'text-brand-500' : 'text-slate-400';
   const isPositiveTrend = trend === 'down'; // fewer crimes = good
 
   return (
     <div className="stat-card group">
       {/* Glow orb */}
-      <div className="glow-orb" style={{ background: glowColor || color || '#0d9488' }} />
+      <div className="glow-orb" style={{ background: glowColor || color || '#118C8C' }} />
 
       {/* Header */}
       <div className="flex items-start justify-between mb-3">

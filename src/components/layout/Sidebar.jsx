@@ -1,8 +1,9 @@
-import { NavLink, useLocation } from 'react-router-dom';
+import { NavLink, useLocation, Link } from 'react-router-dom';
 import {
   LayoutDashboard, Map, Network, Users, Brain, FileText,
-  Shield, AlertTriangle, Activity, ChevronRight, Zap
+  AlertTriangle, Activity, ChevronRight, Zap
 } from 'lucide-react';
+import { Logo } from '../ui/Logo';
 
 const navItems = [
   { to: '/dashboard', label: 'Command Center', icon: LayoutDashboard, end: true },
@@ -18,19 +19,12 @@ export default function Sidebar() {
 
   return (
     <aside className="w-64 flex-shrink-0 flex flex-col h-screen glass-panel border-r border-white/5">
-      {/* Logo */}
-      <div className="px-5 py-5 border-b border-white/5">
-        <div className="flex items-center gap-3">
-          <div className="relative w-9 h-9 flex items-center justify-center rounded-xl"
-            style={{ background: 'linear-gradient(135deg, #0d9488, #0891b2)', boxShadow: '0 0 20px rgba(13,148,136,0.5)' }}>
-            <Shield size={18} className="text-white" />
-            <span className="absolute -top-0.5 -right-0.5 w-2.5 h-2.5 bg-red-500 rounded-full border border-navy-900 animate-pulse" />
-          </div>
-          <div>
-            <h1 className="text-base font-bold tracking-wide text-white">NETRA</h1>
-            <p className="text-[10px] text-slate-500 font-medium leading-none mt-0.5">Crime Intelligence Platform</p>
-          </div>
-        </div>
+      {/* Brand */}
+      <div className="h-16 flex items-center px-6 border-b border-white/5">
+        <Link to="/" className="flex items-center gap-3">
+          <Logo className="w-8 h-8" />
+          <span className="font-bold text-lg tracking-wide gradient-text-teal">NETRA</span>
+        </Link>
       </div>
 
       {/* Status Badge */}
@@ -53,7 +47,7 @@ export default function Sidebar() {
           >
             <Icon size={16} />
             <span className="flex-1">{label}</span>
-            {location.pathname === to && <ChevronRight size={14} className="text-accent-teal opacity-60" />}
+            {location.pathname === to && <ChevronRight size={14} className="text-brand-500 opacity-60" />}
           </NavLink>
         ))}
 
@@ -80,7 +74,7 @@ export default function Sidebar() {
             <p className="text-xs font-medium text-white truncate">SCRB HQ Admin</p>
             <p className="text-[10px] text-slate-500 truncate">Karnataka State Police</p>
           </div>
-          <Zap size={14} className="text-accent-teal flex-shrink-0" />
+          <Zap size={14} className="text-brand-500 flex-shrink-0" />
         </div>
       </div>
     </aside>

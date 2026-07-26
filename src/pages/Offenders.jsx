@@ -108,10 +108,10 @@ export default function Offenders() {
       {/* Summary Cards */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
         {[
-          { label: 'Total Tracked', value: 287, color: '#7c3aed' },
-          { label: 'Wanted', value: repeatOffenders.filter(o => o.status === 'wanted').length, color: '#dc2626' },
-          { label: 'At Large', value: repeatOffenders.filter(o => o.status === 'active').length, color: '#f97316' },
-          { label: 'In Custody', value: repeatOffenders.filter(o => o.status === 'custody').length, color: '#0d9488' },
+          { label: 'Total Tracked', value: 287, color: '#BAD9CE' },
+          { label: 'Wanted', value: repeatOffenders.filter(o => o.status === 'wanted').length, color: '#BF820F' },
+          { label: 'At Large', value: repeatOffenders.filter(o => o.status === 'active').length, color: '#F2BB16' },
+          { label: 'In Custody', value: repeatOffenders.filter(o => o.status === 'custody').length, color: '#118C8C' },
         ].map(({ label, value, color }) => (
           <div key={label} className="glass-card p-4">
             <p className="text-xs text-slate-400 mb-1">{label}</p>

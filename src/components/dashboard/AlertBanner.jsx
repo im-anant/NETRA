@@ -3,9 +3,9 @@ import { hotspotAlerts } from '../../data/mockData';
 import { useState, useEffect } from 'react';
 
 const severityConfig = {
-  critical: { dot: 'bg-red-500', pulse: true, class: 'badge-critical', border: 'border-red-500/20 bg-red-500/5' },
-  high: { dot: 'bg-orange-500', pulse: false, class: 'badge-high', border: 'border-orange-500/20 bg-orange-500/5' },
-  medium: { dot: 'bg-amber-500', pulse: false, class: 'badge-medium', border: 'border-amber-500/20 bg-amber-500/5' },
+  critical: { dot: 'bg-gold-700', pulse: true, class: 'badge-critical', border: 'border-gold-700/20 bg-gold-700/5' },
+  high: { dot: 'bg-gold-500', pulse: false, class: 'badge-high', border: 'border-gold-500/20 bg-gold-500/5' },
+  medium: { dot: 'bg-brand-500', pulse: false, class: 'badge-medium', border: 'border-brand-500/20 bg-brand-500/5' },
 };
 
 export default function AlertBanner() {
@@ -20,9 +20,9 @@ export default function AlertBanner() {
     <div className="glass-card border-red-500/20 overflow-hidden">
       {/* Header */}
       <div className="flex items-center gap-2 px-4 py-3 border-b border-white/5"
-        style={{ background: 'linear-gradient(90deg, rgba(220,38,38,0.1), transparent)' }}>
-        <AlertTriangle size={14} className="text-red-400 animate-pulse" />
-        <span className="text-xs font-semibold text-red-400 uppercase tracking-wider">Live Hotspot Alerts</span>
+        style={{ background: 'linear-gradient(90deg, rgba(191,130,15,0.1), transparent)' }}>
+        <AlertTriangle size={14} className="text-gold-700 animate-pulse" />
+        <span className="text-xs font-semibold text-gold-700 uppercase tracking-wider">Live Hotspot Alerts</span>
         <span className="ml-auto text-[10px] text-slate-500">{hotspotAlerts.length} active</span>
       </div>
 
@@ -50,7 +50,7 @@ export default function AlertBanner() {
                 <div className="flex items-center gap-2 flex-wrap">
                   <span className={cfg.class}>{alert.severity.toUpperCase()}</span>
                   <span className="text-xs font-medium text-white">{alert.category}</span>
-                  <span className="text-[10px] text-red-400 font-bold">{alert.spike}</span>
+                  <span className="text-[10px] text-gold-500 font-bold">{alert.spike}</span>
                 </div>
                 <div className="flex items-center gap-1 mt-0.5">
                   <MapPin size={10} className="text-slate-500 flex-shrink-0" />

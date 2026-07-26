@@ -13,11 +13,11 @@ const severityConfig = {
 };
 
 const typeColors = {
-  Spike: '#ef4444',
-  'Pattern Break': '#8b5cf6',
-  Cluster: '#f97316',
-  Correlation: '#0891b2',
-  Recurrence: '#eab308',
+  Spike: '#BF820F',
+  'Pattern Break': '#BAD9CE',
+  Cluster: '#F2BB16',
+  Correlation: '#0E6973',
+  Recurrence: '#BAD9CE',
 };
 
 const radarData = [
@@ -56,10 +56,10 @@ export default function Predictive() {
       {/* Header Cards */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
         {[
-          { label: 'Anomalies Flagged', value: '14', icon: AlertTriangle, color: '#ef4444', sub: 'Last 7 days' },
-          { label: 'High Risk Zones', value: '5', icon: Zap, color: '#f97316', sub: 'Requiring action' },
-          { label: 'Model Accuracy', value: '87.3%', icon: Brain, color: '#8b5cf6', sub: 'XGBoost ensemble' },
-          { label: 'Next Risk Window', value: '48h', icon: Activity, color: '#0d9488', sub: 'Bengaluru weekend' },
+          { label: 'Anomalies Flagged', value: '14', icon: AlertTriangle, color: '#BF820F', sub: 'Last 7 days' },
+          { label: 'High Risk Zones', value: '5', icon: Zap, color: '#F2BB16', sub: 'Requiring action' },
+          { label: 'Model Accuracy', value: '87.3%', icon: Brain, color: '#BAD9CE', sub: 'XGBoost ensemble' },
+          { label: 'Next Risk Window', value: '48h', icon: Activity, color: '#118C8C', sub: 'Bengaluru weekend' },
         ].map(({ label, value, icon: Icon, color, sub }) => (
           <div key={label} className="glass-card p-5 relative overflow-hidden">
             <div className="absolute -top-4 -right-4 w-20 h-20 rounded-full opacity-10" style={{ background: color, filter: 'blur(20px)' }} />
@@ -113,7 +113,7 @@ export default function Predictive() {
                       <div className="mt-2 h-0.5 rounded-full bg-white/5">
                         <div
                           className="h-full rounded-full"
-                          style={{ width: `${a.confidence}%`, background: `linear-gradient(90deg, #0d9488, #06b6d4)` }}
+                          style={{ width: `${a.confidence}%`, background: `linear-gradient(90deg, #118C8C, #118C8C)` }}
                         />
                       </div>
                     </div>
@@ -132,7 +132,7 @@ export default function Predictive() {
             <p className="section-subtitle mb-4">ML-computed risk by location</p>
             <div className="space-y-2.5">
               {riskZones.sort((a, b) => b.riskScore - a.riskScore).map(zone => {
-                const color = zone.riskScore >= 85 ? '#dc2626' : zone.riskScore >= 70 ? '#f97316' : zone.riskScore >= 55 ? '#eab308' : '#0d9488';
+                const color = zone.riskScore >= 85 ? '#BF820F' : zone.riskScore >= 70 ? '#F2BB16' : zone.riskScore >= 55 ? '#BAD9CE' : '#118C8C';
                 return (
                   <div key={zone.id} className="group">
                     <div className="flex items-center gap-3 mb-1">
@@ -166,8 +166,8 @@ export default function Predictive() {
                 <Radar
                   name="Risk Level"
                   dataKey="A"
-                  stroke="#0d9488"
-                  fill="#0d9488"
+                  stroke="#118C8C"
+                  fill="#118C8C"
                   fillOpacity={0.2}
                   strokeWidth={2}
                 />
@@ -188,9 +188,9 @@ export default function Predictive() {
             <YAxis type="number" dataKey="y" name="Risk Score" tick={{ fontSize: 10 }} label={{ value: 'Risk Score', angle: -90, position: 'insideLeft', fill: '#94a3b8', fontSize: 10 }} />
             <ZAxis type="number" dataKey="z" range={[50, 500]} />
             <Tooltip content={<ScatterTooltip />} />
-            <Scatter data={scatterData} fill="#ef4444">
+            <Scatter data={scatterData} fill="#BF820F">
               {scatterData.map((entry, index) => {
-                const color = entry.y >= 85 ? '#dc2626' : entry.y >= 70 ? '#f97316' : entry.y >= 55 ? '#eab308' : '#0d9488';
+                const color = entry.y >= 85 ? '#BF820F' : entry.y >= 70 ? '#F2BB16' : entry.y >= 55 ? '#BAD9CE' : '#118C8C';
                 return <Cell key={index} fill={color} fillOpacity={0.7} />;
               })}
             </Scatter>
@@ -207,7 +207,7 @@ export default function Predictive() {
             window: 'Next 7 days',
             reason: 'Pattern of coordinated phishing detected. Festival season historically spikes online fraud.',
             icon: '💻',
-            color: '#8b5cf6',
+            color: '#BAD9CE',
           },
           {
             title: 'Robbery Cluster — Hubballi',
@@ -215,7 +215,7 @@ export default function Predictive() {
             window: 'Next 48 hours',
             reason: 'Nighttime MO shift identified. Three new suspects detected near Old Town.',
             icon: '🔪',
-            color: '#ef4444',
+            color: '#BF820F',
           },
           {
             title: 'Drug Trafficking — Kalaburagi',
@@ -223,7 +223,7 @@ export default function Predictive() {
             window: 'Next 14 days',
             reason: 'Seizure data correlates with trucking route activity. Cross-border supply chain suspected.',
             icon: '💊',
-            color: '#f97316',
+            color: '#F2BB16',
           },
         ].map(({ title, probability, window, reason, icon, color }) => (
           <div key={title} className="glass-card p-5">

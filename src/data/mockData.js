@@ -48,16 +48,16 @@ export const monthlyTrends = [
 
 // Crime by type
 export const crimeByType = [
-  { name: 'Theft', value: 4821, color: '#ef4444', yoy: +12 },
-  { name: 'Assault', value: 3234, color: '#f97316', yoy: -3 },
-  { name: 'Robbery', value: 1876, color: '#eab308', yoy: +8 },
-  { name: 'Cybercrime', value: 2567, color: '#8b5cf6', yoy: +34 },
-  { name: 'Fraud', value: 2109, color: '#06b6d4', yoy: +21 },
-  { name: 'Burglary', value: 1543, color: '#ec4899', yoy: -7 },
-  { name: 'Drug Offense', value: 1298, color: '#10b981', yoy: +5 },
-  { name: 'Domestic Violence', value: 987, color: '#f43f5e', yoy: +2 },
-  { name: 'Murder', value: 234, color: '#dc2626', yoy: -11 },
-  { name: 'Kidnapping', value: 156, color: '#7c3aed', yoy: -4 },
+  { name: 'Theft', value: 4821, color: '#BF820F', yoy: +12 },
+  { name: 'Assault', value: 3214, color: '#0E6973', yoy: -8 },
+  { name: 'Burglary', value: 2845, color: '#118C8C', yoy: +3 },
+  { name: 'Cybercrime', value: 2567, color: '#BAD9CE', yoy: +34 },
+  { name: 'Fraud', value: 2109, color: '#F2BB16', yoy: +21 },
+  { name: 'Robbery', value: 1845, color: '#BF820F', yoy: -2 },
+  { name: 'Drug Offense', value: 1298, color: '#0E6973', yoy: +5 },
+  { name: 'Vandalism', value: 954, color: '#118C8C', yoy: -15 },
+  { name: 'Murder', value: 234, color: '#F2BB16', yoy: -11 },
+  { name: 'Kidnapping', value: 156, color: '#BAD9CE', yoy: -4 },
 ];
 
 // District crime density

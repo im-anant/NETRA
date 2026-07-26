@@ -8,7 +8,7 @@ const CustomTooltip = ({ active, payload }) => {
     <div className="glass-card p-3 text-xs">
       <p className="text-white font-semibold">{d.name}</p>
       <p className="text-slate-400 mt-1">Incidents: <span className="text-white">{d.value.toLocaleString()}</span></p>
-      <p className={`mt-0.5 ${d.yoy > 0 ? 'text-red-400' : 'text-emerald-400'}`}>
+      <p className={`mt-0.5 ${d.yoy > 0 ? 'text-gold-700' : 'text-brand-500'}`}>
         YoY: {d.yoy > 0 ? '+' : ''}{d.yoy}%
       </p>
     </div>

@@ -13,19 +13,19 @@ L.Icon.Default.mergeOptions({
 });
 
 function getRiskColor(score) {
-  if (score >= 85) return '#dc2626';
-  if (score >= 70) return '#f97316';
-  if (score >= 55) return '#eab308';
-  if (score >= 40) return '#0d9488';
-  return '#22c55e';
+  if (score >= 85) return '#BF820F';
+  if (score >= 70) return '#F2BB16';
+  if (score >= 55) return '#BAD9CE';
+  if (score >= 40) return '#118C8C';
+  return '#0E6973';
 }
 
 function getIncidentColor(incidents) {
-  if (incidents > 5000) return '#dc2626';
-  if (incidents > 2000) return '#f97316';
-  if (incidents > 1500) return '#eab308';
-  if (incidents > 1000) return '#0d9488';
-  return '#22c55e';
+  if (incidents > 5000) return '#BF820F';
+  if (incidents > 2000) return '#F2BB16';
+  if (incidents > 1500) return '#BAD9CE';
+  if (incidents > 1000) return '#118C8C';
+  return '#0E6973';
 }
 
 export default function CrimeMapPage() {
@@ -88,11 +88,11 @@ export default function CrimeMapPage() {
             </div>
             <div>
               <div style="font-size:10px;color:#94a3b8;text-transform:uppercase">Hotspots</div>
-              <div style="font-size:14px;font-weight:600;color:#f97316">${data.hotspots}</div>
+              <div style="font-size:14px;font-weight:600;color:#F2BB16">${data.hotspots}</div>
             </div>
             <div>
               <div style="font-size:10px;color:#94a3b8;text-transform:uppercase">Solved</div>
-              <div style="font-size:14px;font-weight:600;color:#0d9488">${data.solved.toLocaleString()}</div>
+              <div style="font-size:14px;font-weight:600;color:#118C8C">${data.solved.toLocaleString()}</div>
             </div>
           </div>
         </div>
@@ -116,7 +116,7 @@ export default function CrimeMapPage() {
               "></div>
               <div style="
                 position:absolute;inset:4px;border-radius:50%;
-                background:#dc2626;border:2px solid white;
+                background:#BF820F;border:2px solid white;
               "></div>
             </div>
           `,
@@ -184,10 +184,10 @@ export default function CrimeMapPage() {
         {/* Legend */}
         <div className="flex items-center gap-3 glass-card px-3 py-2 ml-auto">
           {[
-            { color: '#dc2626', label: 'Critical' },
-            { color: '#f97316', label: 'High' },
-            { color: '#eab308', label: 'Medium' },
-            { color: '#0d9488', label: 'Low' },
+            { color: '#BF820F', label: 'Critical' },
+            { color: '#F2BB16', label: 'High' },
+            { color: '#BAD9CE', label: 'Medium' },
+            { color: '#118C8C', label: 'Low' },
           ].map(({ color, label }) => (
             <div key={label} className="flex items-center gap-1.5">
               <span className="w-2.5 h-2.5 rounded-full" style={{ background: color }} />

@@ -27,20 +27,20 @@ export function CrimeTrendChart() {
       <AreaChart data={data} margin={{ top: 5, right: 5, left: -20, bottom: 0 }}>
         <defs>
           <linearGradient id="totalGrad" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="5%" stopColor="#ef4444" stopOpacity={0.3} />
-            <stop offset="95%" stopColor="#ef4444" stopOpacity={0} />
+            <stop offset="5%" stopColor="#BF820F" stopOpacity={0.3} />
+            <stop offset="95%" stopColor="#BF820F" stopOpacity={0} />
           </linearGradient>
           <linearGradient id="solvedGrad" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="5%" stopColor="#0d9488" stopOpacity={0.3} />
-            <stop offset="95%" stopColor="#0d9488" stopOpacity={0} />
+            <stop offset="5%" stopColor="#118C8C" stopOpacity={0.3} />
+            <stop offset="95%" stopColor="#118C8C" stopOpacity={0} />
           </linearGradient>
         </defs>
         <CartesianGrid strokeDasharray="3 3" />
         <XAxis dataKey="month" tick={{ fontSize: 10 }} interval={1} />
         <YAxis tick={{ fontSize: 10 }} />
         <Tooltip content={<CustomTooltip />} />
-        <Area type="monotone" dataKey="total" name="Total FIRs" stroke="#ef4444" strokeWidth={2} fill="url(#totalGrad)" />
-        <Area type="monotone" dataKey="solved" name="Solved" stroke="#0d9488" strokeWidth={2} fill="url(#solvedGrad)" />
+        <Area type="monotone" dataKey="total" name="Total FIRs" stroke="#BF820F" strokeWidth={2} fill="url(#totalGrad)" />
+        <Area type="monotone" dataKey="solved" name="Solved" stroke="#118C8C" strokeWidth={2} fill="url(#solvedGrad)" />
       </AreaChart>
     </ResponsiveContainer>
   );
@@ -55,7 +55,7 @@ export function HotspotTrendChart() {
         <XAxis dataKey="month" tick={{ fontSize: 9 }} interval={2} />
         <YAxis tick={{ fontSize: 10 }} />
         <Tooltip content={<CustomTooltip />} />
-        <Bar dataKey="hotspots" name="Hotspots" fill="#7c3aed" radius={[3, 3, 0, 0]} />
+        <Bar dataKey="hotspots" name="Hotspots" fill="#0E6973" radius={[3, 3, 0, 0]} />
       </BarChart>
     </ResponsiveContainer>
   );

@@ -4,16 +4,16 @@ import { networkNodes, networkEdges } from '../data/mockData';
 import { Filter, ZoomIn, ZoomOut, Maximize2, Info } from 'lucide-react';
 
 const NODE_COLORS = {
-  suspect: '#ef4444',
+  suspect: '#BF820F',
   victim: '#3b82f6',
-  location: '#eab308',
+  location: '#BAD9CE',
 };
 
 const RISK_COLORS = {
-  critical: '#dc2626',
-  high: '#f97316',
-  medium: '#eab308',
-  low: '#0d9488',
+  critical: '#BF820F',
+  high: '#F2BB16',
+  medium: '#BAD9CE',
+  low: '#118C8C',
 };
 
 export default function NetworkAnalysis() {
@@ -127,8 +127,8 @@ export default function NetworkAnalysis() {
         {
           selector: 'edge:selected',
           style: {
-            'line-color': '#0d9488',
-            'target-arrow-color': '#0d9488',
+            'line-color': '#118C8C',
+            'target-arrow-color': '#118C8C',
             width: 3,
           },
         },
@@ -136,7 +136,7 @@ export default function NetworkAnalysis() {
           selector: '.highlighted',
           style: {
             'border-width': 3,
-            'border-color': '#14b8a6',
+            'border-color': '#118C8C',
           },
         },
       ],
@@ -198,9 +198,9 @@ export default function NetworkAnalysis() {
                   : 'text-slate-400 hover:text-white'
               }`}
               style={filterType === type ? {
-                background: `${NODE_COLORS[type] || '#0d9488'}25`,
-                border: `1px solid ${NODE_COLORS[type] || '#0d9488'}50`,
-                color: NODE_COLORS[type] || '#0d9488',
+                background: `${NODE_COLORS[type] || '#118C8C'}25`,
+                border: `1px solid ${NODE_COLORS[type] || '#118C8C'}50`,
+                color: NODE_COLORS[type] || '#118C8C',
               } : {}}
             >
               {type}
@@ -304,10 +304,10 @@ export default function NetworkAnalysis() {
             <div className="space-y-2 text-xs">
               {[
                 { label: 'Total Nodes', value: networkNodes.length, color: '#64748b' },
-                { label: 'Suspects', value: networkNodes.filter(n => n.type === 'suspect').length, color: '#ef4444' },
+                { label: 'Suspects', value: networkNodes.filter(n => n.type === 'suspect').length, color: '#BF820F' },
                 { label: 'Victims', value: networkNodes.filter(n => n.type === 'victim').length, color: '#3b82f6' },
-                { label: 'Locations', value: networkNodes.filter(n => n.type === 'location').length, color: '#eab308' },
-                { label: 'Connections', value: networkEdges.length, color: '#0d9488' },
+                { label: 'Locations', value: networkNodes.filter(n => n.type === 'location').length, color: '#BAD9CE' },
+                { label: 'Connections', value: networkEdges.length, color: '#118C8C' },
               ].map(({ label, value, color }) => (
                 <div key={label} className="flex justify-between items-center py-1.5 border-b border-white/5">
                   <div className="flex items-center gap-2">
