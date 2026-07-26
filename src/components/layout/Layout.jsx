@@ -3,7 +3,7 @@ import Header from './Header';
 import { useLocation } from 'react-router-dom';
 
 const PAGE_META = {
-  '/': { title: 'Command Center', subtitle: 'Real-time crime intelligence overview — Karnataka State' },
+  '/dashboard': { title: 'Command Center', subtitle: 'Real-time crime intelligence overview — Karnataka State' },
   '/map': { title: 'Crime Map', subtitle: 'Geospatial incident density & hotspot visualization' },
   '/network': { title: 'Network Analysis', subtitle: 'Criminal link analysis — suspects, victims & locations' },
   '/offenders': { title: 'Repeat Offenders', subtitle: 'Cross-jurisdiction offender profiling & MO tracking' },
