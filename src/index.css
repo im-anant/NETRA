@@ -1,0 +1,270 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ────────────────────────────────────────────
+   BASE RESET & GLOBALS
+──────────────────────────────────────────── */
+@layer base {
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    @apply font-sans bg-navy-950 text-slate-100;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+    background-size: 40px 40px;
+    background-attachment: fixed;
+  }
+
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { @apply bg-navy-900; }
+  ::-webkit-scrollbar-thumb { @apply bg-slate-600 rounded-full; }
+  ::-webkit-scrollbar-thumb:hover { @apply bg-slate-500; }
+}
+
+/* ────────────────────────────────────────────
+   GLASS CARD COMPONENT
+──────────────────────────────────────────── */
+@layer components {
+  .glass-card {
+    background: rgba(14, 25, 63, 0.6);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.06);
+    transition: all 0.2s ease;
+  }
+
+  .glass-card:hover {
+    border-color: rgba(255,255,255,0.12);
+    box-shadow: 0 12px 40px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.08);
+  }
+
+  .glass-panel {
+    background: rgba(10, 18, 48, 0.8);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+  }
+
+  /* ── Sidebar Navigation ── */
+  .nav-item {
+    @apply flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-400 text-sm font-medium transition-all duration-200 cursor-pointer select-none;
+  }
+  .nav-item:hover {
+    @apply text-white bg-white/5;
+  }
+  .nav-item.active {
+    @apply text-white;
+    background: linear-gradient(135deg, rgba(13,148,136,0.2), rgba(13,148,136,0.08));
+    border: 1px solid rgba(13,148,136,0.3);
+    box-shadow: 0 0 16px rgba(13,148,136,0.15);
+  }
+  .nav-item.active svg { @apply text-accent-teal; }
+
+  /* ── KPI Stat Cards ── */
+  .stat-card {
+    @apply glass-card p-5 relative overflow-hidden;
+  }
+  .stat-card .glow-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(40px);
+    opacity: 0.15;
+    width: 120px;
+    height: 120px;
+    top: -20px;
+    right: -20px;
+  }
+
+  /* ── Severity Badges ── */
+  .badge-critical {
+    @apply text-xs font-semibold px-2 py-0.5 rounded-full;
+    background: rgba(220,38,38,0.2);
+    border: 1px solid rgba(220,38,38,0.4);
+    color: #fca5a5;
+  }
+  .badge-high {
+    @apply text-xs font-semibold px-2 py-0.5 rounded-full;
+    background: rgba(234,88,12,0.2);
+    border: 1px solid rgba(234,88,12,0.4);
+    color: #fdba74;
+  }
+  .badge-medium {
+    @apply text-xs font-semibold px-2 py-0.5 rounded-full;
+    background: rgba(217,119,6,0.2);
+    border: 1px solid rgba(217,119,6,0.4);
+    color: #fde68a;
+  }
+  .badge-low {
+    @apply text-xs font-semibold px-2 py-0.5 rounded-full;
+    background: rgba(13,148,136,0.2);
+    border: 1px solid rgba(13,148,136,0.4);
+    color: #99f6e4;
+  }
+
+  /* ── Hotspot Pulse ── */
+  .hotspot-pulse {
+    position: relative;
+    display: inline-block;
+  }
+  .hotspot-pulse::before, .hotspot-pulse::after {
+    content: '';
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    background: rgba(220,38,38,0.5);
+    animation: pulseRing 2s ease-out infinite;
+  }
+  .hotspot-pulse::after {
+    animation-delay: 1s;
+  }
+
+  /* ── Gradient Text ── */
+  .gradient-text-teal {
+    background: linear-gradient(135deg, #14b8a6, #06b6d4);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .gradient-text-red {
+    background: linear-gradient(135deg, #ef4444, #dc2626);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* ── Button ── */
+  .btn-primary {
+    @apply px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200;
+    background: linear-gradient(135deg, #0d9488, #0891b2);
+    border: 1px solid rgba(13,148,136,0.5);
+    color: white;
+  }
+  .btn-primary:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 8px 20px rgba(13,148,136,0.4);
+  }
+  .btn-ghost {
+    @apply px-4 py-2 rounded-lg text-sm font-medium text-slate-300 transition-all duration-200 border border-white/10;
+  }
+  .btn-ghost:hover { @apply bg-white/5 text-white border-white/20; }
+
+  /* ── Table ── */
+  .data-table {
+    @apply w-full text-sm;
+  }
+  .data-table thead tr {
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+  .data-table thead th {
+    @apply px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider text-slate-400;
+  }
+  .data-table tbody tr {
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    @apply transition-colors duration-150;
+  }
+  .data-table tbody tr:hover {
+    background: rgba(255,255,255,0.03);
+  }
+  .data-table tbody td {
+    @apply px-4 py-3 text-slate-300;
+  }
+
+  /* ── Input ── */
+  .input-dark {
+    @apply bg-navy-800 border border-white/10 rounded-lg px-3 py-2 text-sm text-white placeholder-slate-500 outline-none transition-all;
+  }
+  .input-dark:focus {
+    border-color: rgba(13,148,136,0.5);
+    box-shadow: 0 0 0 3px rgba(13,148,136,0.1);
+  }
+
+  /* ── Section Header ── */
+  .section-title {
+    @apply text-base font-semibold text-white;
+  }
+  .section-subtitle {
+    @apply text-xs text-slate-400 mt-0.5;
+  }
+
+  /* ── Alert Banner ── */
+  .alert-ticker {
+    animation: tickerScroll 30s linear infinite;
+  }
+  @keyframes tickerScroll {
+    0% { transform: translateX(100%); }
+    100% { transform: translateX(-100%); }
+  }
+
+  /* ── Trend Indicator ── */
+  .trend-up { @apply text-red-400 text-xs font-medium; }
+  .trend-down { @apply text-emerald-400 text-xs font-medium; }
+  .trend-stable { @apply text-slate-400 text-xs font-medium; }
+}
+
+/* ────────────────────────────────────────────
+   LEAFLET MAP OVERRIDES
+──────────────────────────────────────────── */
+.leaflet-container {
+  background: #070d24 !important;
+  font-family: 'Inter', sans-serif;
+}
+.leaflet-tile-pane { filter: brightness(0.6) saturate(0.5); }
+.leaflet-control-zoom { display: none; }
+.leaflet-popup-content-wrapper {
+  background: rgba(10, 18, 48, 0.95) !important;
+  border: 1px solid rgba(255,255,255,0.1) !important;
+  border-radius: 10px !important;
+  color: white !important;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 8px 32px rgba(0,0,0,0.6) !important;
+}
+.leaflet-popup-tip { background: rgba(10, 18, 48, 0.95) !important; }
+.leaflet-popup-close-button { color: rgba(255,255,255,0.5) !important; }
+.leaflet-popup-close-button:hover { color: white !important; }
+
+/* ────────────────────────────────────────────
+   RECHARTS OVERRIDES
+──────────────────────────────────────────── */
+.recharts-cartesian-grid-horizontal line,
+.recharts-cartesian-grid-vertical line {
+  stroke: rgba(255,255,255,0.05) !important;
+}
+.recharts-tooltip-wrapper .recharts-default-tooltip {
+  background: rgba(10, 18, 48, 0.95) !important;
+  border: 1px solid rgba(255,255,255,0.1) !important;
+  border-radius: 8px !important;
+}
+.recharts-text { fill: #94a3b8 !important; }
+
+/* ────────────────────────────────────────────
+   PAGE TRANSITIONS
+──────────────────────────────────────────── */
+.page-enter {
+  animation: fadeUp 0.35s ease-out;
+}
+
+/* ────────────────────────────────────────────
+   CYTOSCAPE OVERRIDES
+──────────────────────────────────────────── */
+#cy {
+  background: transparent !important;
+}
+
+/* ────────────────────────────────────────────
+   LOADING SKELETON
+──────────────────────────────────────────── */
+.skeleton {
+  background: linear-gradient(90deg, rgba(255,255,255,0.04) 25%, rgba(255,255,255,0.08) 50%, rgba(255,255,255,0.04) 75%);
+  background-size: 1000px 100%;
+  animation: shimmer 2s linear infinite;
+}
