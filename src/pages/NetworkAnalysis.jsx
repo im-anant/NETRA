@@ -109,7 +109,6 @@ export default function NetworkAnalysis() {
             'border-opacity': 1,
             width: 42,
             height: 42,
-            'box-shadow-opacity': 0.9,
           },
         },
         {
@@ -175,7 +174,11 @@ export default function NetworkAnalysis() {
     });
 
     cyInstanceRef.current = cy;
-    return () => { cy.destroy(); cyInstanceRef.current = null; };
+    return () => {
+      // Null-out ref first so any inflight mousemove handlers bail early
+      cyInstanceRef.current = null;
+      try { cy.destroy(); } catch (_) {}
+    };
   }, [filterType]);
 
   return (
